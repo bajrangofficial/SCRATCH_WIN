@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bajrang Pareek Saree - Premium Offer</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Confetti & Fireworks Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  :root {
+    --primary-gold: #FFD700;
+    --dark-gold: #ffaa00;
+    --glass-bg: rgba(20, 20, 25, 0.75);
+    --glass-border: rgba(255, 215, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+  
+  body { 
+    background: linear-gradient(-45deg, #1a0b2e, #4a154b, #120e1f, #3b1822);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #fff; 
+    padding: 20px; 
+    min-height: 100vh;
+  }
+  
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  #loginScreen {
+    max-width: 420px;
+    margin: 10vh auto;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #loginScreen::before {
+    content: ''; position: absolute; top: -50px; left: -50px; width: 100px; height: 100px;
+    background: var(--primary-gold); filter: blur(80px); opacity: 0.5;
+  }
+  #loginScreen h2 {
+    color: var(--primary-gold); margin-bottom: 25px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+  }
+  
+  input, select { 
+    width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 10px; 
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(0, 0, 0, 0.4); 
+    color: #fff; font-size: 15px; transition: all 0.3s ease;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary-gold); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+
+  button { 
+    cursor: pointer; font-weight: 600; padding: 14px 24px; border-radius: 10px; 
+    border: none; transition: all 0.3s ease; color: #fff; font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase;
+  }
+  button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  
+  .btn-primary { background: linear-gradient(45deg, var(--dark-gold), var(--primary-gold)); color: #000; font-weight: 800; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+  .btn-success { background: linear-gradient(45deg, #00b09b, #96c93d); }
+  .btn-info { background: linear-gradient(45deg, #1cb5e0, #000046); }
+  .btn-copy { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+  .btn-danger { background: linear-gradient(45deg, #ed213a, #93291e); }
+  .btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding-bottom: 40px;}
+  
+  h1#mainTitle { 
+    text-align: center; margin: 20px 0 40px; color: var(--primary-gold); 
+    font-weight: 800; text-transform: uppercase; letter-spacing: 3px;
+    text-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); 
+  }
+  
+  .panel { padding: 30px; margin-bottom: 30px; }
+  .panel h3 { color: #fff; margin-bottom: 20px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+  
+  .form-group { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
+  .form-group input, .form-group select { flex: 1; min-width: 220px; margin-bottom: 0; }
+  
+  .scratch-container { display: none; text-align: center; background: rgba(0,0,0,0.6); padding: 40px 20px;}
+  .scratch-area {
+    position: relative; width: 320px; height: 500px; margin: 20px auto;
+    border-radius: 18px; overflow: hidden;
+    border: 3px solid var(--primary-gold);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255,255,255,0.2);
+  }
+  
+  .prize-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #ffffff;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: 25px 15px; z-index: 1;
+  }
+
+  /* टेक्स्ट का रंग लाल (Red) कर दिया गया है */
+  .simple-title {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    color: #ff0000;
+    line-height: 1.3;
+    margin-top: 10px;
+  }
+
+  .card-no-overlay {
+    background: #000; color: var(--primary-gold); padding: 6px 18px;
+    border-radius: 30px; font-size: 14px; font-weight: bold; letter-spacing: 2px;
+    border: 1px dashed var(--primary-gold);
+    margin-bottom: 10px;
+  }
+
+  .prize-text-overlay {
+    color: #d32f2f; font-size: 36px; font-weight: 900;
+    text-align: center; padding: 10px; line-height: 1.2;
+  }
+
+  canvas { position: absolute; top: 0; left: 0; cursor: crosshair; touch-action: none; z-index: 2; transition: opacity 0.5s ease; }
+
+  .table-responsive { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle;}
+  th { background: rgba(0,0,0,0.5); color: var(--primary-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  tr:hover { background: rgba(255,255,255,0.05); }
+  
+  .status-badge { padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 800; text-transform: uppercase;}
+  .status-used { background: rgba(255, 82, 82, 0.2); color: #ff5252; border: 1px solid #ff5252; box-shadow: 0 0 10px rgba(255,82,82,0.3);}
+  .status-unused { background: rgba(105, 240, 174, 0.2); color: #69f0ae; border: 1px solid #69f0ae; box-shadow: 0 0 10px rgba(105,240,174,0.3);}
+  
+  .action-btns button { padding: 10px 14px; font-size: 14px; margin-right: 8px; margin-bottom: 5px;}
+
+  #toast {
+    visibility: hidden; min-width: 280px; background: linear-gradient(45deg, #000, #222);
+    color: var(--primary-gold); text-align: center; border-radius: 30px; border: 1px solid var(--primary-gold);
+    padding: 15px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 30px;
+    transform: translateX(-50%); font-weight: 600; font-size: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8); opacity: 0; transition: opacity 0.4s, bottom 0.4s;
+  }
+  #toast.show { visibility: visible; opacity: 1; bottom: 60px; }
+
+  @media (max-width: 768px) {
+    .form-group { flex-direction: column; align-items: stretch; }
+    .form-group input, .form-group button { width: 100%; }
+    .scratch-area { width: 280px; height: 450px; }
+    .prize-text-overlay { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast"><i class="fas fa-bell"></i> <span id="toastMsg">Success</span></div>
+
+<div id="loginScreen" class="glass-panel">
+  <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+  <input type="text" id="username" placeholder="Username" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <button class="btn-primary" style="width: 100%" onclick="checkLogin()"><i class="fas fa-sign-in-alt"></i> Login Securely</button>
+  <p id="loginError" style="color: #ff5252; margin-top: 15px; display: none; font-weight: 600;"><i class="fas fa-times-circle"></i> Invalid Username or Password!</p>
+</div>
+
+<div class="container" id="mainSite" style="display: none;">
+  <h1 id="mainTitle"><i class="fas fa-star"></i> Bajrang Pareek Saree Center <i class="fas fa-star"></i></h1>
+
+  <div class="panel glass-panel" id="adminPanel">
+    <h3 id="formTitle"><i class="fas fa-magic"></i> Generate New Scratch Card</h3>
+    <form id="cardForm" class="form-group">
+      <input type="hidden" id="editIndex">
+      <input type="text" id="prize" placeholder="🎁 Enter Prize (e.g. RS - 1)" required>
+      <input type="text" id="cardNo" placeholder="Auto Generated ID" readonly style="background: rgba(0,0,0,0.5); color:#999; cursor: not-allowed;">
+      <select id="status">
+        <option value="Unused">✨ Status: Unused</option>
+        <option value="Used">🔒 Status: Used</option>
+      </select>
+      <button type="submit" id="saveBtn" class="btn-success"><i class="fas fa-save"></i> Save & Generate</button>
+      <button type="button" id="cancelBtn" class="btn-secondary" style="display:none;" onclick="resetForm()"><i class="fas fa-times"></i> Cancel</button>
+    </form>
+  </div>
+
+  <div id="scratchContainer" class="scratch-container glass-panel">
+    <h3 style="color: var(--primary-gold); text-align: center; border:none; font-size: 24px;"><i class="fas fa-gift"></i> Scratch & Win!</h3>
+    <p style="color: #aaa; margin-bottom: 10px;">Apna offer dekhne ke liye box ko scratch karein</p>
+    <div class="scratch-area" id="confetti-target">
+      <div class="prize-bg">
+          <div class="simple-title">बजरंग पारीक साड़ी नोहर</div>
+          <div id="displayPrize" class="prize-text-overlay"></div>
+          <div id="displayCardNo" class="card-no-overlay"></div>
+      </div>
+      <canvas id="scratchCanvas" width="320" height="500"></canvas>
+    </div>
+    <h2 id="scratchStatus" style="color: #69f0ae; font-weight: 800; font-size: 22px; margin-top: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.5);"></h2>
+  </div>
+
+  <div class="panel glass-panel" id="searchPanel" style="padding: 15px 30px;">
+    <div style="position: relative;">
+      <i class="fas fa-search" style="position: absolute; left: 15px; top: 18px; color: var(--primary-gold);"></i>
+      <input type="text" id="searchBox" placeholder="Search by Card ID or Prize details..." onkeyup="renderCards()" style="margin-bottom:0; background:rgba(0,0,0,0.5); padding-left: 45px; width: 100%;">
+    </div>
+  </div>
+
+  <div class="panel glass-panel table-responsive" id="tablePanel">
+    <table>
+      <thead>
+        <tr>
+          <th>Card ID</th>
+          <th>Reward / Prize</th>
+          <th>Condition</th>
+          <th>Actions Panel</th>
+        </tr>
+      </thead>
+      <tbody id="cardsTableBody">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toastMsg").innerText = message;
+    toast.className = "show";
+    setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+  }
+
+  function fireDiwaliCrackers() {
+    var duration = 3.5 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    var interval = setInterval(function() {
+      var timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      var particleCount = 50 * (timeLeft / duration);
+      
+      confetti(Object.assign({}, defaults, { 
+        particleCount, 
+        origin: { x: randomInRange(0.1, 0.4), y: Math.random() - 0.2 },
+        colors: ['#FFD700', '#FF4500', '#00FF00', '#FF1493', '#00FFFF']
+      }));
+      confetti(Object.assign({}, defaults, { 
+        particleCount, 
+        origin: { x: randomInRange(0.6, 0.9), y: Math.random() - 0.2 },
+        colors: ['#FFD700', '#FF4500', '#00FF00', '#FF1493', '#00FFFF']
+      }));
+    }, 250);
+  }
+
+  function checkLogin() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if (user === 'PASSWORD@123' && pass === 'PASSWORD@123') {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainSite').style.display = 'block';
+      showToast("Welcome to Admin Dashboard!");
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  let cards = JSON.parse(localStorage.getItem('adminCards')) || [];
+  let currentCardData = null;
+  let activeCardIndex = -1;
+
+  function autoGenerateCardNo() {
+    if (document.getElementById('editIndex').value === '') {
+      const randomNo = "BP-" + Math.floor(100000 + Math.random() * 900000); 
+      document.getElementById('cardNo').value = randomNo;
+    }
+  }
+
+  function saveToStorage() { localStorage.setItem('adminCards', JSON.stringify(cards)); }
+
+  function copyShareLink(cardNo, prize) {
+    const tokenData = { c: cardNo, p: prize };
+    const token = encodeURIComponent(utf8_to_b64(JSON.stringify(tokenData))); 
+    
+    const currentDomain = window.location.href.split('?')[0].split('#')[0]; 
+    const shareUrl = `${currentDomain}#offer_token=${token}`; 
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast("Link Copied! Ready to share on WhatsApp.");
+      }).catch(err => {
+        fallbackCopyTextToClipboard(shareUrl);
+      });
+    } else {
+      fallbackCopyTextToClipboard(shareUrl);
+    }
+  }
+
+  function fallbackCopyTextToClipboard(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      var successful = document.execCommand('copy');
+      if (successful) showToast("Link Copied! Ready to share.");
+    } catch (err) {
+      alert("Please copy this link manually: " + text);
+    }
+    document.body.removeChild(textArea);
+  }
+
+  function renderCards() {
+    const tbody = document.getElementById('cardsTableBody');
+    const search = document.getElementById('searchBox').value.toLowerCase();
+    tbody.innerHTML = '';
+
+    cards.forEach((card, index) => {
+      if (card.cardNo.toLowerCase().includes(search) || card.prize.toLowerCase().includes(search)) {
+        const row = document.createElement('tr');
+        const statusClass = card.status === 'Used' ? 'status-used' : 'status-unused';
+        row.innerHTML = `
+          <td><b style="color:var(--primary-gold); font-size: 16px;">${card.cardNo}</b></td>
+          <td style="font-weight: 600; color: #fff;">${card.prize}</td>
+          <td><span class="status-badge ${statusClass}">${card.status}</span></td>
+          <td class="action-btns">
+            <button class="btn-copy" onclick="copyShareLink('${card.cardNo}', '${card.prize}')" title="Copy Magic Link"><i class="fas fa-share-alt"></i> Share</button>
+            <button class="btn-info" onclick="editCard(${index})" title="Edit Detail"><i class="fas fa-pen"></i></button>
+            <button class="btn-secondary" onclick="toggleStatus(${index})" title="Mark Used/Unused"><i class="fas fa-sync"></i></button>
+            <button class="btn-danger" onclick="deleteCard(${index})" title="Delete Card"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      }
+    });
+  }
+
+  document.getElementById('cardForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const editIndex = document.getElementById('editIndex').value;
+    const cardData = {
+      cardNo: document.getElementById('cardNo').value,
+      prize: document.getElementById('prize').value,
+      status: document.getElementById('status').value
+    };
+
+    if (editIndex === '') {
+      cards.unshift(cardData);
+      activeCardIndex = 0;
+      showToast("🎉 New Card Generated Successfully!");
+    } else {
+      cards[editIndex] = cardData;
+      activeCardIndex = editIndex;
+      showToast("Card Updated!");
+    }
+
+    saveToStorage();
+    renderCards();
+    showScratchCard(cardData);
+    document.getElementById('scratchContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function showScratchCard(cardData) {
+    currentCardData = cardData;
+    document.getElementById('scratchContainer').style.display = 'block';
+    document.getElementById('displayCardNo').innerText = cardData.cardNo;
+    document.getElementById('displayPrize').innerText = cardData.prize;
+
+    const isAlreadyScratchedOnDevice = localStorage.getItem('scratched_' + cardData.cardNo);
+    const canvas = document.getElementById('scratchCanvas');
+    const statusMsg = document.getElementById('scratchStatus');
+
+    if (isAlreadyScratchedOnDevice === 'true' || cardData.status === 'Used') {
+      canvas.style.opacity = '0';
+      setTimeout(() => { canvas.style.display = 'none'; }, 500);
+      statusMsg.style.color = '#ff5252';
+      statusMsg.innerHTML = '<i class="fas fa-lock"></i> Ye Card Pehle Hi Scratch Ho Chuka Hai!';
+    } else {
+      statusMsg.innerText = "";
+      canvas.style.display = 'block';
+      canvas.style.opacity = '1';
+      initCanvas();
+    }
+  }
+
+  function utf8_to_b64(str) { return window.btoa(unescape(encodeURIComponent(str))); }
+  function b64_to_utf8(str) { return decodeURIComponent(escape(window.atob(str))); }
+
+  function initCanvas() {
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    const containerWidth = document.querySelector('.scratch-area').clientWidth;
+    const containerHeight = document.querySelector('.scratch-area').clientHeight;
+    canvas.width = containerWidth;
+    canvas.height = containerHeight;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#b0b0b0';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#707070';
+    ctx.font = 'bold 22px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2);
+
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.lineWidth = 45;
+
+    function getMousePos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function scratch(e) {
+      if (!isDrawing) return;
+      e.preventDefault(); 
+      const pos = getMousePos(e);
+      
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+
+      checkScratchPercent();
+    }
+
+    function checkScratchPercent() {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let clearPixels = 0;
+      for (let i = 0; i < imgData.data.length; i += 4) {
+        if (imgData.data[i + 3] === 0) clearPixels++;
+      }
+      
+      if (clearPixels > (imgData.data.length / 4) * 0.40) {
+        canvas.style.opacity = '0';
+        setTimeout(() => { canvas.style.display = 'none'; }, 500);
+        
+        if (currentCardData) {
+          localStorage.setItem('scratched_' + currentCardData.cardNo, 'true');
+          
+          let cardIndex = cards.findIndex(c => c.cardNo === currentCardData.cardNo);
+          if (cardIndex !== -1) {
+            cards[cardIndex].status = 'Used';
+            saveToStorage();
+            renderCards();
+          }
+        }
+        
+        const statusMsg = document.getElementById('scratchStatus');
+        statusMsg.style.color = '#69f0ae';
+        statusMsg.innerHTML = '🪔 Badhai Ho! Aapka Offer Unlock Ho Gaya! 🪔';
+        
+        fireDiwaliCrackers();
+      }
+    }
+
+    canvas.onmousedown = (e) => { isDrawing = true; const pos = getMousePos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); };
+    canvas.onmouseup = () => { isDrawing = false; };
+    canvas.onmousemove = scratch;
+    canvas.ontouchstart = (e) => { isDrawing = true; const pos = getMousePos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); };
+    canvas.ontouchend = () => { isDrawing = false; };
+    canvas.ontouchmove = scratch;
+  }
+
+  function checkUrlForCard() {
+    let token = null;
+    
+    if (window.location.hash.includes('offer_token=')) {
+      token = new URLSearchParams(window.location.hash.substring(1)).get('offer_token');
+    } else if (window.location.search.includes('offer_token=')) {
+      token = new URLSearchParams(window.location.search).get('offer_token');
+    }
+    
+    if (token) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainSite').style.display = 'block';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('searchPanel').style.display = 'none';
+      document.getElementById('tablePanel').style.display = 'none';
+      
+      try {
+        const decoded = JSON.parse(b64_to_utf8(decodeURIComponent(token)));
+        showScratchCard({ cardNo: decoded.c, prize: decoded.p, status: "Unused" });
+      } catch(e) {
+        document.getElementById('scratchStatus').innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#ff5252"></i> Link is invalid or expired!';
+      }
+    }
+  }
+
+  function editCard(index) {
+    document.getElementById('formTitle').innerHTML = '<i class="fas fa-pen-square"></i> Update Card Details';
+    document.getElementById('editIndex').value = index;
+    document.getElementById('cardNo').value = cards[index].cardNo;
+    document.getElementById('prize').value = cards[index].prize;
+    document.getElementById('status').value = cards[index].status;
+    document.getElementById('cancelBtn').style.display = 'inline-flex';
+    document.getElementById('scratchContainer').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('formTitle').innerHTML = '<i class="fas fa-magic"></i> Generate New Scratch Card';
+    document.getElementById('editIndex').value = '';
+    document.getElementById('cardForm').reset();
+    document.getElementById('cancelBtn').style.display = 'none';
+    document.getElementById('scratchContainer').style.display = 'none';
+    autoGenerateCardNo();
+  }
+
+  function toggleStatus(index) {
+    cards[index].status = cards[index].status === 'Used' ? 'Unused' : 'Used';
+    saveToStorage();
+    renderCards();
+    showToast(`Card Status Changed to ${cards[index].status}!`);
+  }
+
+  function deleteCard(index) {
+    if (confirm("🚨 Warning: Kya aap sach mein is card ko permanently delete karna chahte hain?")) {
+      cards.splice(index, 1);
+      saveToStorage();
+      renderCards();
+      showToast("🗑️ Card Deleted Successfully!");
+    }
+  }
+
+  autoGenerateCardNo();
+  renderCards();
+  checkUrlForCard();
+</script>
+
+</body>
+</html>
